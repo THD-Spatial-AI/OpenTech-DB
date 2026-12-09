@@ -6,60 +6,22 @@
  * concerns (API docs, ontology reference, GitHub, search).
  */
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useAuth } from "../context/AuthContext";
 import type { ActiveView } from "./SideNavBar";
 import logoIcon from "../assets/icon_no_title.png";
-
-// Base URL for the backend (same as services/api.ts reads from env)
-const API_BASE = import.meta.env.VITE_API_BASE_URL?.replace("/api/v1", "") ?? "http://localhost:8000";
-
-const NAV_LINKS = [
-  {
-    label:    "Catalogue",
-    href:     "#",
-    icon:     "grid_view",
-    active:   true,
-    external: false,
-  },
-  {
-    label:  "API Reference",
-    href:   `${API_BASE}/docs`,
-    icon:   "api",
-    active: false,
-    external: true,
-  },
-  {
-    label:  "ReDoc",
-    href:   `${API_BASE}/redoc`,
-    icon:   "description",
-    active: false,
-    external: true,
-  },
-  {
-    label:  "OEO Ontology",
-    href:   "https://openenergyplatform.org/ontology/",
-    icon:   "hub",
-    active: false,
-    external: true,
-  },
-  {
-    label:  "Project Docs",
-    href:   `https://thd-spatial-ai.github.io/OpenTech-DB/`,
-    icon:   "article",
-    active: false,
-    external: true,
-  },
-] as const;
+import { NAV_LINKS } from "./navLinks";
 
 interface TopNavBarProps {
   onLoginClick: () => void;
   onViewChange: (v: ActiveView) => void;
   activeView: ActiveView;
   sidebarCollapsed?: boolean;
+  /** Mobile menu trigger, shown at the left below `lg`. */
+  menu?: ReactNode;
 }
 
-export default function TopNavBar({ onLoginClick, onViewChange, activeView, sidebarCollapsed }: TopNavBarProps) {
+export default function TopNavBar({ onLoginClick, onViewChange, activeView, sidebarCollapsed, menu }: TopNavBarProps) {
   const { user, signOut, isAdmin } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -81,6 +43,7 @@ export default function TopNavBar({ onLoginClick, onViewChange, activeView, side
 
       {/* ── Nav links + auth ── */}
       <div className="flex items-center flex-1 px-6 gap-4 min-w-0">
+        {menu}
         <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1 min-w-0 overflow-hidden">
           {NAV_LINKS.map(({ label, href, icon, active, external }) => (
             <a

@@ -7,6 +7,7 @@ import logoWithTitle from "./assets/icon_title.png";
 
 import SideNavBar, { type FilterState, type ActiveView } from "./components/SideNavBar";
 import TopNavBar from "./components/TopNavBar";
+import MobileNavDrawer from "./components/MobileNavDrawer";
 import TechGrid from "./components/TechGrid";
 import MetadataTable from "./components/MetadataTable";
 import DetailsModal from "./components/DetailsModal";
@@ -175,6 +176,15 @@ export default function App() {
             onViewChange={setActiveView}
             activeView={activeView}
             sidebarCollapsed={sidebarCollapsed}
+            menu={
+              <MobileNavDrawer
+                activeCategory={activeCategory}
+                onCategoryChange={handleCategoryChange}
+                activeView={activeView}
+                onViewChange={setActiveView}
+                onLoginClick={() => setShowAuth(true)}
+              />
+            }
           />
 
           {/* ── Page content ─────────────────────────────────────────── */}

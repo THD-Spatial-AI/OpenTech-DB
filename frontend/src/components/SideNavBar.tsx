@@ -201,6 +201,48 @@ export default function SideNavBar({
       className="h-[calc(100dvh-3.5rem)] w-64 fixed left-0 top-14 bg-surface-container-low
                  border-r border-outline-variant/15 flex-col z-[60] hidden lg:flex"
     >
+      <SideNavContent
+        activeCategory={activeCategory}
+        onCategoryChange={onCategoryChange}
+        activeView={activeView}
+        onViewChange={onViewChange}
+        onLoginClick={onLoginClick}
+        onCollapse={handleCollapseToggle}
+      />
+    </aside>
+  );
+}
+
+// ── Shared nav content (desktop sidebar + mobile drawer) ─────────────────────
+
+interface SideNavContentProps {
+  activeCategory: TechnologyCategory;
+  onCategoryChange: (next: TechnologyCategory) => void;
+  activeView: ActiveView;
+  onViewChange: (next: ActiveView) => void;
+  onLoginClick: () => void;
+  /** Renders the collapse button when provided (desktop only). */
+  onCollapse?: () => void;
+  /** Called after any navigation, e.g. to close the mobile drawer. */
+  onNavigate?: () => void;
+}
+
+export function SideNavContent({
+  activeCategory,
+  onCategoryChange,
+  activeView,
+  onViewChange: setView,
+  onLoginClick: openLogin,
+  onCollapse,
+  onNavigate,
+}: SideNavContentProps) {
+  const { user } = useAuth();
+
+  const onViewChange = (next: ActiveView) => { setView(next); onNavigate?.(); };
+  const onLoginClick = () => { openLogin(); onNavigate?.(); };
+
+  return (
+    <>
       {/* Scrollable content */}
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5 min-h-0">
 
@@ -211,14 +253,16 @@ export default function SideNavBar({
             <span className="text-[10px] font-bold uppercase tracking-widest text-on-surface flex-1">
               Global Explorer
             </span>
-            <button
-              onClick={handleCollapseToggle}
-              aria-label="Collapse sidebar"
-              title="Collapse sidebar"
-              className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors ml-auto"
-            >
-              <span className="material-symbols-outlined text-on-surface-variant/60 hover:text-on-surface-variant text-base">first_page</span>
-            </button>
+            {onCollapse && (
+              <button
+                onClick={onCollapse}
+                aria-label="Collapse sidebar"
+                title="Collapse sidebar"
+                className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors ml-auto"
+              >
+                <span className="material-symbols-outlined text-on-surface-variant/60 hover:text-on-surface-variant text-base">first_page</span>
+              </button>
+            )}
           </div>
           <button
             onClick={() => onViewChange("worldmap")}
@@ -392,7 +436,7 @@ export default function SideNavBar({
           <LegalDialog type="acknowledgements" />
         </div>
       </div>
-    </aside>
+    </>
   );
 }
 

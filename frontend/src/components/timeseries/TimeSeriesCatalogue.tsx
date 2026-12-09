@@ -455,7 +455,7 @@ export default function TimeSeriesCatalogue() {
       <title>OpenTech DB | Time Series & Profiles</title>
       <meta name="description" content="Browse and visualize energy time-series profiles." />
 
-      <div className="flex flex-col overflow-hidden" style={{ height: "calc(100vh - 57px)" }}>
+      <div className="flex flex-col overflow-hidden" style={{ height: "calc(100dvh - 3.5rem)" }}>
 
         {/* ── TOP BAR: title ──────────────────────────────────── */}
         <div className="flex items-center gap-2 px-5 py-2.5 border-b border-outline-variant/15 flex-shrink-0 bg-surface-container-low">

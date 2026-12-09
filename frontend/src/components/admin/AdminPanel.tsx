@@ -1820,7 +1820,7 @@ function CatalogueProfilesTab() {
       {/* Two-panel split layout */}
       <div
         className="flex border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
-        style={{ height: "calc(100vh - 230px)", minHeight: "540px" }}
+        style={{ height: "calc(100dvh - 230px)", minHeight: "540px" }}
       >
         {/* LEFT: compact navigable profile list grouped by type */}
         <div className="w-[320px] shrink-0 flex flex-col border-r border-slate-200 bg-white">
@@ -2325,7 +2325,7 @@ function CatalogueManager() {
           {/* ── Two-panel split layout ── */}
           <div
             className="flex border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
-            style={{ height: "calc(100vh - 230px)", minHeight: "540px" }}
+            style={{ height: "calc(100dvh - 230px)", minHeight: "540px" }}
           >
             {/* LEFT: compact navigable tech list */}
             <div className="w-[320px] shrink-0 flex flex-col border-r border-slate-200 bg-white">

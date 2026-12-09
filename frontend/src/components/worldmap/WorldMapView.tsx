@@ -211,7 +211,7 @@ export default function WorldMapView() {
   const legendColors = higherIsBetter ? [...QUINTILE_COLORS].reverse() : [...QUINTILE_COLORS];
 
   return (
-    <div className="flex flex-col overflow-hidden bg-surface" style={{ height: "calc(100vh - 57px)" }}>
+    <div className="flex flex-col overflow-hidden bg-surface" style={{ height: "calc(100dvh - 3.5rem)" }}>
 
       {/* ── Control bar ─────────────────────────────────────────────────── */}
       <div className="sticky top-0 z-[100] bg-surface-container-low border-b

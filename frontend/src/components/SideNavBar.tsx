@@ -90,7 +90,7 @@ export default function SideNavBar({
     return (
       <aside
         aria-label="Sidebar (collapsed)"
-        className="h-[calc(100vh-3.5rem)] w-16 fixed left-0 top-14 bg-surface-container-low
+        className="h-[calc(100dvh-3.5rem)] w-16 fixed left-0 top-14 bg-surface-container-low
                    border-r border-outline-variant/15 flex-col items-center
                    pt-4 pb-6 z-[60] gap-3 hidden lg:flex"
       >
@@ -198,7 +198,7 @@ export default function SideNavBar({
   return (
     <aside
       aria-label="Sidebar navigation and filters"
-      className="h-[calc(100vh-3.5rem)] w-64 fixed left-0 top-14 bg-surface-container-low
+      className="h-[calc(100dvh-3.5rem)] w-64 fixed left-0 top-14 bg-surface-container-low
                  border-r border-outline-variant/15 flex-col z-[60] hidden lg:flex"
     >
       {/* Scrollable content */}

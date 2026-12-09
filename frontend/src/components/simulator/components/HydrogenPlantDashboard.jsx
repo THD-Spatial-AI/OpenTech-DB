@@ -899,9 +899,9 @@ export default function HydrogenPlantDashboard() {
   // Render
   // ─────────────────────────────────────────────────────────────────────────
   return (
-    // h-[calc(100vh-3.5rem)]: fill the viewport below the app's fixed 56px (pt-14) TopNavBar.
+    // h-[calc(100dvh-3.5rem)]: fill the viewport below the app's fixed 56px (pt-14) TopNavBar.
     // h-screen here overflows the app shell by the header height (double scrollbars).
-    <div className="flex h-[calc(100vh-3.5rem)] overflow-hidden">
+    <div className="flex h-[calc(100dvh-3.5rem)] overflow-hidden">
       {/* ── Scrollable main content ───────────────────────────────────────── */}
       <div className="flex-1 overflow-y-auto p-6 space-y-5 min-w-0">
 

@@ -506,7 +506,7 @@ export default function AuthPage({ onSuccess, initialError }: { onSuccess: () =>
       <meta name="description" content="Sign in or create an account to contribute to opentech-db." />
 
       {/* Full-screen centred backdrop */}
-      <div className="min-h-screen flex items-center justify-center bg-surface p-4">
+      <div className="min-h-dvh flex items-center justify-center bg-surface p-4">
         <div
           className="w-full max-w-4xl bg-surface-container-lowest rounded-2xl
                      shadow-2xl shadow-on-surface/10 overflow-hidden

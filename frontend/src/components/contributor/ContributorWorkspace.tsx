@@ -232,7 +232,7 @@ export default function ContributorWorkspace() {
       />
 
       {/* ── Unified full-screen shell — same structure for every tab ── */}
-      <div className="flex flex-col overflow-hidden" style={{ height: "calc(100vh - 57px)" }}>
+      <div className="flex flex-col overflow-hidden" style={{ height: "calc(100dvh - 3.5rem)" }}>
 
         {/* Shared tab strip */}
         <div

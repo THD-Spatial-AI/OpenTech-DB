@@ -193,7 +193,7 @@ export default function ProcessStudio({ onLoginClick }) {
   }, [meta]);
 
   return (
-    <div className="flex flex-col h-[calc(100vh-3.5rem)] overflow-hidden bg-surface">
+    <div className="flex flex-col h-[calc(100dvh-3.5rem)] overflow-hidden bg-surface">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <div className="flex items-center gap-3 px-6 py-3 border-b border-outline-variant/20 bg-surface-container-lowest shrink-0">
         <span className="p-1.5 rounded-lg bg-primary/10 text-primary"><FiLayers size={16} /></span>

@@ -37,7 +37,7 @@ export default function ProfilePage({ onViewChange }: { onViewChange: (v: Active
 
   if (!user) {
     return (
-      <div className="max-w-[1440px] mx-auto px-8 py-24 w-full flex flex-col items-center gap-6 text-center">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 sm:py-24 w-full flex flex-col items-center gap-6 text-center">
         <span className="material-symbols-outlined text-5xl text-on-surface-variant/30">lock</span>
         <p className="text-on-surface-variant text-lg">You need to be signed in to view your profile.</p>
         <button onClick={() => onViewChange("catalogue")} className="text-sm font-bold text-primary hover:underline">
@@ -59,7 +59,7 @@ export default function ProfilePage({ onViewChange }: { onViewChange: (v: Active
       <title>OpenTech DB | Profile</title>
       <meta name="description" content="View your OpenTech DB Keycloak profile." />
 
-      <div className="max-w-3xl mx-auto px-8 py-12 w-full">
+      <div className="max-w-3xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full">
         <header className="mb-10">
           <div className="flex items-center gap-5 mb-3">
             {user.avatar_url ? (
@@ -69,8 +69,8 @@ export default function ProfilePage({ onViewChange }: { onViewChange: (v: Active
                 {avatarInitial}
               </div>
             )}
-            <div>
-              <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface">{user.username}</h1>
+            <div className="min-w-0">
+              <h1 className="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-on-surface break-words">{user.username}</h1>
               <p className="text-on-surface-variant text-sm mt-1">{user.email || "No email claim"}</p>
             </div>
           </div>

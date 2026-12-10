@@ -201,11 +201,11 @@ export default function App() {
           ) : activeView === "simulator" ? (
             <SimulatorView onLoginClick={() => setShowAuth(true)} />
           ) : (
-            <main className="max-w-[1440px] mx-auto px-8 py-12 w-full flex-1">
+            <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 w-full flex-1">
 
               {/* Hero */}
               <section className="mb-12">
-                <h1 className="font-headline text-5xl font-bold tracking-tight mb-4 text-on-surface">
+                <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-on-surface">
                   Technology Catalogue
                 </h1>
                 <p className="text-on-surface-variant max-w-2xl text-lg leading-relaxed mb-6">
@@ -258,7 +258,7 @@ export default function App() {
           </ErrorBoundary>
 
           {/* ── Footer ───────────────────────────────────────────────── */}
-          <footer className="bg-surface-container-low border-t border-outline-variant/15 px-8 py-12">
+          <footer className="bg-surface-container-low border-t border-outline-variant/15 px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
             <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between gap-8">
               <div className="max-w-xs">
                 <div className="flex items-center gap-3 mb-1">
@@ -303,7 +303,7 @@ export default function App() {
             </div>
             <div
               className="max-w-[1440px] mx-auto mt-8 pt-8 border-t border-outline-variant/15
-                          flex justify-between text-[11px] text-on-surface-variant"
+                          flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-on-surface-variant"
             >
               <span>© 2026 Technische Hochschule Deggendorf — BigGeoData & Spatial AI Research Group. All Rights Reserved.</span>
               <span>All data licensed under MIT</span>

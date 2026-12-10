@@ -42,7 +42,7 @@ export default function TopNavBar({ onLoginClick, onViewChange, activeView, side
       </div>
 
       {/* ── Nav links + auth ── */}
-      <div className="flex items-center flex-1 px-6 gap-4 min-w-0">
+      <div className="flex items-center flex-1 px-4 sm:px-6 gap-4 min-w-0">
         {menu}
         <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1 min-w-0 overflow-hidden">
           {NAV_LINKS.map(({ label, href, icon, active, external }) => (

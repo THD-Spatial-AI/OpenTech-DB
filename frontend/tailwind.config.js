@@ -6,6 +6,10 @@ export default {
   content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
     extend: {
+      // Landscape phones: wide enough for md, too short for desktop chrome
+      screens: {
+        short: { raw: "(max-height: 500px)" },
+      },
       // ── "Kinetic Monolith" material palette ──────────────────────────────
       colors: {
         // "electric" accent ramp — used by the Tech Simulator. Aligned to the

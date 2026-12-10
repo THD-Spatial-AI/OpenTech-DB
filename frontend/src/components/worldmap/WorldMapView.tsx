@@ -99,6 +99,8 @@ export default function WorldMapView() {
   const [selectedIso3,  setSelectedIso3]  = useState<string | null>(null);
   const [, setSelectedName]  = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"2d" | "3d">("2d");
+  // On phones (narrow or landscape) the filters collapse behind a toggle so the map gets the screen
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const techOptions = useMemo(() => getWorldMapTechnologies(), [catalogueVersion]);
@@ -215,19 +217,34 @@ export default function WorldMapView() {
 
       {/* ── Control bar ─────────────────────────────────────────────────── */}
       <div className="sticky top-0 z-[100] bg-surface-container-low border-b
-                      border-outline-variant/15 px-6 py-4 flex-shrink-0">
+                      border-outline-variant/15 px-4 sm:px-6 py-3 sm:py-4 flex-shrink-0">
 
         {/* Title row */}
-        <div className="flex items-center gap-3 mb-4">
+        <div className="flex items-center gap-3 md:mb-4 short:mb-0">
           <span className="material-symbols-outlined text-primary text-2xl">public</span>
-          <div className="flex-1">
-            <h1 className="font-headline font-bold text-on-surface text-xl leading-tight">
+          <div className="flex-1 min-w-0">
+            <h1 className="font-headline font-bold text-on-surface text-lg sm:text-xl leading-tight">
               Technology World Map
             </h1>
-            <p className="text-xs text-on-surface-variant mt-0.5">
+            <p className="hidden sm:block text-xs text-on-surface-variant mt-0.5">
               Explore energy technology parameters country by country
             </p>
           </div>
+
+          {/* ── Filters toggle (phones) ───────────────────────────────── */}
+          <button
+            onClick={() => setFiltersOpen((o) => !o)}
+            aria-expanded={filtersOpen}
+            aria-controls="worldmap-filters"
+            className={`flex md:hidden short:flex h-9 px-3 rounded-full text-xs font-medium items-center gap-1 shrink-0 transition-colors ${
+              filtersOpen
+                ? "bg-primary text-on-primary"
+                : "bg-surface-container-lowest border border-outline-variant/20 text-on-surface-variant"
+            }`}
+          >
+            <span className="material-symbols-outlined text-base">tune</span>
+            Filters
+          </button>
 
           {/* ── View mode toggle ──────────────────────────────────────── */}
           <div
@@ -267,13 +284,13 @@ export default function WorldMapView() {
         </div>
 
         {/* Controls ──────────────────────────────────────────────────────── */}
-        <div className="space-y-2">
+        <div id="worldmap-filters" className={`${filtersOpen ? "mt-3" : "hidden md:block short:hidden"} space-y-2`}>
 
           {/* Row 1: Technology · Parameter · Year */}
           <div className="flex flex-wrap gap-3 items-end">
 
             {/* ── Technology combo ──────────────────────────────────────── */}
-            <div className="flex flex-col gap-1 min-w-[260px] flex-1 max-w-[420px]">
+            <div className="flex flex-col gap-1 w-full sm:w-auto sm:min-w-[260px] flex-1 max-w-[420px]">
               <span className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
                 Technology
               </span>
@@ -290,7 +307,7 @@ export default function WorldMapView() {
                 <select
                   value={tech}
                   onChange={(e) => handleTechChange(e.target.value)}
-                  className="h-9 flex-1 px-3 rounded-lg border border-outline-variant/30 bg-surface-container-lowest
+                  className="h-9 flex-1 min-w-0 px-3 rounded-lg border border-outline-variant/30 bg-surface-container-lowest
                              text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/25"
                 >
                   {groupedTechOptions.map(({ group, options }) => (
@@ -331,7 +348,7 @@ export default function WorldMapView() {
               <span className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
                 Year
               </span>
-              <div className="flex gap-1">
+              <div className="flex flex-wrap gap-1">
                 {MAP_YEARS.map((y, i) => (
                   <button
                     key={y}
@@ -391,7 +408,7 @@ export default function WorldMapView() {
       <div className="flex flex-1 min-h-0 relative">
 
         {/* Map / Globe */}
-        <div className="flex-1 min-h-0 p-4">
+        <div className="flex-1 min-h-0 p-2 sm:p-4 isolate">
           {viewMode === "2d" ? (
             <TechGeoMap
               tech={activeTech}
@@ -415,11 +432,11 @@ export default function WorldMapView() {
         {/* Country panel — slide in from right */}
         {selectedIso3 && (
           <div
-            className="w-[440px] flex-shrink-0 border-l border-outline-variant/15
-                       bg-surface-container-lowest overflow-hidden
-                       animate-slideInRight
-                       flex flex-col min-h-0"
-            style={{ maxHeight: "100%" }}
+            className="absolute inset-x-0 bottom-0 z-10 max-h-[60%] rounded-t-2xl border-t shadow-xl
+                       md:static md:z-auto md:w-[360px] xl:w-[440px] md:max-h-full md:rounded-none
+                       md:border-t-0 md:border-l md:shadow-none md:animate-slideInRight
+                       flex-shrink-0 border-outline-variant/15 bg-surface-container-lowest
+                       overflow-hidden flex flex-col min-h-0"
           >
             {tech && (
               <CountryPanel
@@ -449,7 +466,7 @@ export default function WorldMapView() {
 
       {/* ── Legend bar ──────────────────────────────────────────────────────── */}
       <div className="flex-shrink-0 bg-surface-container-low border-t
-                      border-outline-variant/15 px-6 py-3">
+                      border-outline-variant/15 px-4 sm:px-6 py-3">
         <div className="flex items-center gap-4 flex-wrap">
           <span className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
             {PARAM_META[activeParam].label} — {selectedMeta?.label ?? "Technology"}
@@ -464,7 +481,7 @@ export default function WorldMapView() {
             {legendColors.map((c, i) => (
               <div
                 key={i}
-                className="w-8 h-4 rounded-sm"
+                className="w-6 sm:w-8 h-4 rounded-sm"
                 style={{ backgroundColor: c, opacity: 0.85 }}
                 title={`Quintile ${i + 1}`}
               />

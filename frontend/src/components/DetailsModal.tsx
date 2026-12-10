@@ -750,10 +750,10 @@ function InnerPanel({ techId, onClose, labelId, descId }: InnerPanelProps) {
   return (
     <>
       {/* ── Header (full-width, flex-shrink-0) ───────────────────────────── */}
-      <div className="flex items-center justify-between px-8 py-5 border-b border-outline-variant/15 flex-shrink-0">
-        <div className="flex flex-col gap-1.5">
+      <div className="flex items-center justify-between gap-3 px-4 sm:px-8 py-4 sm:py-5 border-b border-outline-variant/15 flex-shrink-0">
+        <div className="flex flex-col gap-1.5 min-w-0">
           <div className="flex items-center gap-3 flex-wrap">
-            <h2 id={labelId} className="font-headline text-2xl font-bold text-on-surface">
+            <h2 id={labelId} className="font-headline text-xl sm:text-2xl font-bold text-on-surface break-words">
               {tech.name}
             </h2>
             {primaryCarrier && (
@@ -786,12 +786,12 @@ function InnerPanel({ techId, onClose, labelId, descId }: InnerPanelProps) {
       </div>
 
       {/* ── Body: detail sidebar + main content ─────────────────────────── */}
-      <div id={descId} className="flex flex-1 overflow-hidden min-h-0">
+      <div id={descId} className="flex flex-col md:flex-row flex-1 overflow-y-auto md:overflow-hidden min-h-0">
 
         {/* ── Detail sidebar ────────────────────────────────────────────── */}
-        <aside className="w-64 flex-shrink-0 border-r border-outline-variant/15 bg-surface-container-low/30
-                          flex flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto p-5 space-y-5">
+        <aside className="w-full md:w-56 lg:w-64 flex-shrink-0 border-b md:border-b-0 md:border-r border-outline-variant/15
+                          bg-surface-container-low/30 flex flex-col md:overflow-hidden">
+          <div className="md:flex-1 md:overflow-y-auto p-5 space-y-5">
 
             {/* OEO Class */}
             <div>
@@ -962,7 +962,7 @@ function InnerPanel({ techId, onClose, labelId, descId }: InnerPanelProps) {
         </aside>
 
         {/* ── Main content ──────────────────────────────────────────────── */}
-        <div className="flex-1 overflow-y-auto p-6 min-w-0">
+        <div className="md:flex-1 md:overflow-y-auto p-4 sm:p-6 min-w-0">
 
           {/* KPI row + CAPEX sparkline */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-6">
@@ -1307,15 +1307,15 @@ function InnerPanel({ techId, onClose, labelId, descId }: InnerPanelProps) {
 function ModalSkeleton() {
   return (
     <div className="flex flex-col h-full animate-pulse">
-      <div className="flex items-center justify-between px-8 py-6 border-b border-outline-variant/15">
+      <div className="flex items-center justify-between px-4 sm:px-8 py-6 border-b border-outline-variant/15">
         <div className="space-y-2">
           <div className="h-8 bg-surface-container-high rounded w-64" />
           <div className="h-4 bg-surface-container rounded w-40" />
         </div>
         <div className="w-10 h-10 rounded-full bg-surface-container" />
       </div>
-      <div className="flex-1 p-8 space-y-6">
-        <div className="grid grid-cols-4 gap-4">
+      <div className="flex-1 p-4 sm:p-8 space-y-6">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="bg-surface-container-low rounded-lg p-5 h-24" />
           ))}
@@ -1363,7 +1363,7 @@ export default function DetailsModal({ tech, onClose }: DetailsModalProps) {
     // Overlay
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[70] bg-on-surface/20 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-[70] bg-on-surface/20 backdrop-blur-sm flex items-center justify-center p-0 md:p-4"
       onClick={(e) => {
         // Close when clicking the dark overlay (not the panel itself)
         if (e.target === overlayRef.current) onClose();
@@ -1376,8 +1376,8 @@ export default function DetailsModal({ tech, onClose }: DetailsModalProps) {
         aria-modal="true"
         aria-labelledby={labelId}
         aria-describedby={descId}
-        className="glass-panel w-full max-w-[1400px] h-[90vh] flex flex-col rounded-xl
-                   shadow-2xl overflow-hidden border border-white/40"
+        className="glass-panel w-full max-w-[1400px] h-dvh md:h-[90vh] flex flex-col md:rounded-xl
+                   shadow-2xl overflow-hidden md:border border-white/40"
       >
         <Suspense fallback={<ModalSkeleton />}>
           <InnerPanel

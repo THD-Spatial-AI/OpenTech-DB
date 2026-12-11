@@ -1819,11 +1819,11 @@ function CatalogueProfilesTab() {
 
       {/* Two-panel split layout */}
       <div
-        className="flex border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
+        className="flex flex-col md:flex-row border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
         style={{ height: "calc(100dvh - 230px)", minHeight: "540px" }}
       >
         {/* LEFT: compact navigable profile list grouped by type */}
-        <div className="w-[320px] shrink-0 flex flex-col border-r border-slate-200 bg-white">
+        <div className="w-full md:w-[320px] h-[45%] md:h-auto shrink-0 flex flex-col border-b md:border-b-0 md:border-r border-slate-200 bg-white">
 
           {/* Search */}
           <div className="p-3 border-b border-slate-100">
@@ -1929,7 +1929,7 @@ function CatalogueProfilesTab() {
         </div>
 
         {/* RIGHT: detail panel */}
-        <div className="flex-1 overflow-hidden flex flex-col bg-white">
+        <div className="flex-1 min-h-0 overflow-hidden flex flex-col bg-white">
           {!selected ? (
             <div className="flex flex-col items-center justify-center h-full gap-3 text-center px-8">
               <span className="material-symbols-outlined text-[48px] text-slate-200">arrow_back</span>
@@ -2291,7 +2291,7 @@ function CatalogueManager() {
     <div className="space-y-5">
 
       {/* Sub-tab switcher */}
-      <div className="flex gap-1 bg-slate-100 p-1 rounded-xl w-fit">
+      <div className="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-xl w-fit">
         {([
           { id: "technologies" as CatalogueSubTab, label: "Technologies",         icon: "bolt"       },
           { id: "profiles"     as CatalogueSubTab, label: "Time-Series Profiles", icon: "ssid_chart" },
@@ -2324,11 +2324,11 @@ function CatalogueManager() {
 
           {/* ── Two-panel split layout ── */}
           <div
-            className="flex border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
+            className="flex flex-col md:flex-row border border-slate-200 rounded-2xl overflow-hidden shadow-sm"
             style={{ height: "calc(100dvh - 230px)", minHeight: "540px" }}
           >
             {/* LEFT: compact navigable tech list */}
-            <div className="w-[320px] shrink-0 flex flex-col border-r border-slate-200 bg-white">
+            <div className="w-full md:w-[320px] h-[45%] md:h-auto shrink-0 flex flex-col border-b md:border-b-0 md:border-r border-slate-200 bg-white">
 
               {/* Search input */}
               <div className="p-3 border-b border-slate-100">
@@ -2434,7 +2434,7 @@ function CatalogueManager() {
             </div>
 
             {/* RIGHT: inline editor */}
-            <div className="flex-1 overflow-hidden flex flex-col bg-white">
+            <div className="flex-1 min-h-0 overflow-hidden flex flex-col bg-white">
               {!selected ? (
                 <div className="flex flex-col items-center justify-center h-full gap-3 text-center px-8">
                   <span className="material-symbols-outlined text-[48px] text-slate-200">arrow_back</span>
@@ -3119,8 +3119,8 @@ export default function AdminPanel() {
   return (
     <div className="w-full">
       {/* ── Header strip ── */}
-      <div className="px-8 pt-8 pb-0 border-b border-slate-200/80">
-        <div className="flex items-center justify-between mb-5">
+      <div className="px-4 sm:px-8 pt-6 sm:pt-8 pb-0 border-b border-slate-200/80">
+        <div className="flex items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-sm shrink-0">
               <span className="material-symbols-outlined text-[20px] text-white">admin_panel_settings</span>
@@ -3149,7 +3149,7 @@ export default function AdminPanel() {
         </div>
 
         {/* ── Top-level nav tabs ── */}
-        <div className="flex gap-0.5">
+        <div className="flex flex-wrap gap-0.5">
           {([
             { id: "submissions" as PanelTab, label: "Submissions",         icon: "inbox"          },
             { id: "profiles"   as PanelTab, label: "Profile Submissions",  icon: "ssid_chart"     },
@@ -3162,7 +3162,7 @@ export default function AdminPanel() {
               type="button"
               onClick={() => setPanelTab(id)}
               className={[
-                "flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-t-lg transition-all border-b-2 -mb-px",
+                "flex items-center gap-2 px-3 sm:px-5 py-2.5 text-sm font-semibold rounded-t-lg transition-all border-b-2 -mb-px",
                 panelTab === id
                   ? "text-indigo-700 border-indigo-500 bg-white shadow-[0_-1px_3px_0_rgb(0,0,0,0.04)]"
                   : "text-slate-400 border-transparent hover:text-slate-600 hover:border-slate-300 hover:bg-slate-50/80",
@@ -3176,7 +3176,7 @@ export default function AdminPanel() {
       </div>
 
       {/* ── Tab content ── */}
-      <div className="px-8 py-7 space-y-6">
+      <div className="px-4 sm:px-8 py-6 sm:py-7 space-y-6">
 
       {/* ── Catalogue management panel ── */}
       {panelTab === "catalogue" && (
@@ -3333,14 +3333,14 @@ export default function AdminPanel() {
 
       {/* Tab bar */}
       {submissions !== null && (
-        <div className="flex gap-1 border-b border-slate-200 pb-0">
+        <div className="flex flex-wrap gap-1 border-b border-slate-200 pb-0">
           {tabItems.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={`
-                flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold rounded-t-xl transition-colors border-b-2
+                flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-sm font-semibold rounded-t-xl transition-colors border-b-2
                 ${activeTab === tab.id
                   ? "text-indigo-600 border-indigo-500 bg-indigo-50/60"
                   : "text-slate-500 border-transparent hover:text-slate-700 hover:bg-slate-50"}

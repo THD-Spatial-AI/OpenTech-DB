@@ -1649,7 +1649,7 @@ export default function ScraperPanel() {
       )}
 
       {/* Sub-tabs */}
-      <div className="flex gap-1 border-b border-slate-100">
+      <div className="flex flex-wrap gap-1 border-b border-slate-100">
         {([
           { id: "dashboard"  as ScraperTab, label: "Dashboard",           icon: "dashboard"   },
           { id: "candidates" as ScraperTab, label: "Candidates",          icon: "rate_review" },
@@ -1660,7 +1660,7 @@ export default function ScraperPanel() {
             type="button"
             onClick={() => setTab(id)}
             className={[
-              "flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-t-xl transition-colors border-b-2",
+              "flex items-center gap-2 px-3 sm:px-4 py-2 text-sm font-semibold rounded-t-xl transition-colors border-b-2",
               tab === id
                 ? "text-indigo-600 border-indigo-500 bg-indigo-50/60"
                 : "text-slate-500 border-transparent hover:text-slate-700 hover:bg-slate-50",

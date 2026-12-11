@@ -100,7 +100,7 @@ export default function ConsentBanner({ onDecide }: ConsentBannerProps) {
           </div>
 
           {/* Key facts */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
               { icon: "no_encryption_gae", text: "No tracking or analytics" },
               { icon: "database",          text: "Self-hosted on THD servers" },
@@ -147,7 +147,7 @@ export default function ConsentBanner({ onDecide }: ConsentBannerProps) {
             Declining means you can still browse the public catalogue but cannot create an account
             or submit parameters. You can change this at any time via the Privacy link in the sidebar.
           </p>
-          <div className="flex gap-3 justify-end">
+          <div className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-3 sm:justify-end">
             <button
               onClick={() => decide("declined")}
               className="px-4 py-2 text-sm border border-outline-variant/40 text-on-surface-variant
@@ -159,7 +159,7 @@ export default function ConsentBanner({ onDecide }: ConsentBannerProps) {
               onClick={() => decide("accepted")}
               className="px-5 py-2 text-sm bg-primary text-on-primary font-medium
                          hover:bg-primary/90 transition-colors rounded-sm
-                         flex items-center gap-2"
+                         flex items-center justify-center gap-2"
             >
               <span className="material-symbols-outlined text-base">check</span>
               Accept & Continue

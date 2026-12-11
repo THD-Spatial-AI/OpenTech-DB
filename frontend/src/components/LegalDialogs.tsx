@@ -789,7 +789,7 @@ export function LegalDialog({ type, triggerClassName }: {
         <button
           className={
             triggerClassName ??
-            "text-[11px] text-on-surface-variant/50 hover:text-on-surface-variant transition-colors"
+            "text-[11px] text-on-surface-variant/50 hover:text-on-surface-variant transition-colors py-2.5 lg:py-0"
           }
         >
           {label}

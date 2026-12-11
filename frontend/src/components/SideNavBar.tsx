@@ -427,7 +427,7 @@ export function SideNavContent({
         )}
 
         {/* Legal dialogs */}
-        <div className="flex gap-3 px-2 pt-2 flex-wrap">
+        <div className="flex gap-x-3 lg:gap-y-3 px-2 pt-2 flex-wrap">
           <LegalDialog type="privacy" />
           <LegalDialog type="impressum" />
           <LegalDialog type="terms" />

@@ -46,7 +46,7 @@ const DialogContent = React.forwardRef<
     >
       {children}
       <DialogPrimitive.Close
-        className="absolute right-4 top-3.5 text-on-surface-variant/60
+        className="absolute right-2 top-2 w-10 h-10 flex items-center justify-center text-on-surface-variant/60
                    hover:text-on-surface transition-colors focus:outline-none
                    focus:ring-2 focus:ring-primary/40 rounded"
         aria-label="Schließen"
@@ -71,7 +71,7 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-base font-semibold text-on-surface pr-6", className)}
+    className={cn("text-base font-semibold text-on-surface pr-10", className)}
     {...props}
   />
 ));

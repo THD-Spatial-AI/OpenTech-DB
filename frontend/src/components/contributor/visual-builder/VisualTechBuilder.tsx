@@ -26,7 +26,7 @@
 
 import "@xyflow/react/dist/style.css";
 
-import { use, useCallback, useMemo } from "react";
+import { use, useCallback, useMemo, useState } from "react";
 import {
   ReactFlow,
   ReactFlowProvider,
@@ -282,21 +282,56 @@ export default function VisualTechBuilder({
   const nodeTypes = useMemo(() => NODE_TYPES, []);
   void nodeTypes; // used inside FlowCanvas via the module-level constant
 
+  // Below xl the side panels overlay the canvas: the palette is toggled from
+  // the strip above, the properties panel shows while a node is selected.
+  const selectedNodeId = useTechBuilderStore((s) => s.selectedNodeId);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [prevSelected, setPrevSelected] = useState(selectedNodeId);
+  if (selectedNodeId !== prevSelected) {
+    setPrevSelected(selectedNodeId);
+    if (selectedNodeId) setPaletteOpen(false);
+  }
+
   return (
-    <div className="flex h-full min-h-0 rounded-2xl overflow-hidden border border-outline-variant/20 shadow-sm">
-      {/* Left — Equipment Palette */}
-      <EquipmentPalette schema={schema} catalogueTechsPromise={catalogueTechsPromise} />
+    <div className="flex flex-col h-full min-h-0 rounded-2xl overflow-hidden border border-outline-variant/20 shadow-sm">
+      <div className="xl:hidden flex-shrink-0 flex items-center px-2 py-1.5 border-b border-outline-variant/20 bg-surface-container-lowest">
+        <button
+          type="button"
+          aria-expanded={paletteOpen}
+          aria-controls="builder-palette"
+          onClick={() => setPaletteOpen((o) => !o)}
+          className="flex items-center gap-1.5 h-10 px-3 rounded-lg text-sm font-semibold
+                     text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
+        >
+          <span className="material-symbols-outlined text-[18px]">{paletteOpen ? "close" : "widgets"}</span>
+          Equipment
+        </button>
+      </div>
 
-      {/* Centre — React Flow Canvas */}
-      <ReactFlowProvider>
-        <div className="relative flex-1 min-w-0 h-full">
-          <FlowCanvas />
-          <EmptyCanvasHint />
+      <div className="relative flex flex-1 min-h-0">
+        {/* Left — Equipment Palette */}
+        <div
+          id="builder-palette"
+          className={`${paletteOpen ? "flex" : "hidden"} xl:flex absolute xl:static inset-y-0 left-0 z-20 shadow-xl xl:shadow-none`}
+        >
+          <EquipmentPalette schema={schema} catalogueTechsPromise={catalogueTechsPromise} />
         </div>
-      </ReactFlowProvider>
 
-      {/* Right — Properties & Cost Panel */}
-      <PropertiesPanel schema={schema} onSubmitSuccess={onSubmitSuccess} />
+        {/* Centre — React Flow Canvas */}
+        <ReactFlowProvider>
+          <div className="relative flex-1 min-w-0 h-full">
+            <FlowCanvas />
+            <EmptyCanvasHint />
+          </div>
+        </ReactFlowProvider>
+
+        {/* Right — Properties & Cost Panel */}
+        <div
+          className={`${selectedNodeId ? "flex" : "hidden"} xl:flex absolute xl:static inset-y-0 right-0 z-20 max-w-full shadow-xl xl:shadow-none`}
+        >
+          <PropertiesPanel schema={schema} onSubmitSuccess={onSubmitSuccess} />
+        </div>
+      </div>
     </div>
   );
 }

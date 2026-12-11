@@ -259,7 +259,7 @@ const ProcessCanvas = forwardRef(function ProcessCanvas({ initialProcess, onDirt
   }), [nodes, edges, setNodes, markDirty]);
 
   return (
-    <div className="flex-1 flex min-w-0" data-tour="canvas">
+    <div className="relative flex-1 flex min-w-0" data-tour="canvas">
       <div className="flex-1 relative min-w-0">
         {error && (
           <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 rounded-lg
@@ -300,11 +300,14 @@ const ProcessCanvas = forwardRef(function ProcessCanvas({ initialProcess, onDirt
         </ReactFlow>
       </div>
 
-      <UnitInspector
-        unit={selectedUnit}
-        onChange={(patch) => selectedUnit && updateUnit(selectedUnit.id, patch)}
-        onDelete={() => selectedUnit && deleteUnit(selectedUnit.id)}
-      />
+      {/* Below xl the inspector overlays the canvas while a unit is selected */}
+      <div className={`${selectedUnit ? 'flex' : 'hidden'} xl:flex absolute xl:static inset-y-0 right-0 z-30 max-w-full shadow-xl xl:shadow-none`}>
+        <UnitInspector
+          unit={selectedUnit}
+          onChange={(patch) => selectedUnit && updateUnit(selectedUnit.id, patch)}
+          onDelete={() => selectedUnit && deleteUnit(selectedUnit.id)}
+        />
+      </div>
     </div>
   );
 });

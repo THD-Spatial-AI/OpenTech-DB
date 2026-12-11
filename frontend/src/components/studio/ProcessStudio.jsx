@@ -447,12 +447,22 @@ function ProcessCard({ p, isDraft, onOpen, onDelete, onFork }) {
 // Build
 // ─────────────────────────────────────────────────────────────────────────────
 function BuildView({ meta, setMeta, initialProcess, canvasKey, canvasRef, onDirty, sim }) {
-  const addUnit = (type) => canvasRef.current?.addUnit(type);
+  // Below xl the palette overlays the canvas and is toggled from the strip.
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const addUnit = (type) => { canvasRef.current?.addUnit(type); setPaletteOpen(false); };
   return (
     <div className="flex-1 flex flex-col min-h-0">
-    <div className="flex-1 flex min-h-0">
+    <div className="xl:hidden shrink-0 flex items-center px-2 py-1.5 border-b border-outline-variant/20 bg-surface-container-lowest">
+      <button type="button" aria-expanded={paletteOpen} aria-controls="studio-palette"
+        onClick={() => setPaletteOpen((o) => !o)}
+        className="flex items-center gap-1.5 h-10 px-3 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+        {paletteOpen ? <FiX size={16} /> : <FiBox size={16} />} Equipment
+      </button>
+    </div>
+    <div className="relative flex-1 flex min-h-0">
       {/* Palette */}
-      <aside data-tour="palette" className="w-52 shrink-0 border-r border-outline-variant/20 bg-surface-container-lowest overflow-y-auto p-3">
+      <aside id="studio-palette" data-tour="palette"
+        className={`${paletteOpen ? 'block' : 'hidden'} xl:block absolute xl:static inset-y-0 left-0 z-30 shadow-xl xl:shadow-none w-52 shrink-0 border-r border-outline-variant/20 bg-surface-container-lowest overflow-y-auto p-3`}>
         <div className="mb-4">
           <label className="block text-[10px] font-bold uppercase tracking-wider text-on-surface-variant mb-1">Process name</label>
           <input

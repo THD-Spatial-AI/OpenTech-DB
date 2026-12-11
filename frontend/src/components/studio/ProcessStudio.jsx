@@ -28,6 +28,7 @@ import { PALETTE_GROUPS } from './equipmentLibrary';
 import ProcessCanvas from './ProcessCanvas';
 import ResultsModal from './ResultsModal';
 import StudioTour from './StudioTour';
+import LargerScreenNotice from '../LargerScreenNotice';
 
 const TOUR_SEEN_KEY = 'otdb_studio_tour_v1';
 const STUDIO_STEPS = [
@@ -195,7 +196,7 @@ export default function ProcessStudio({ onLoginClick }) {
   return (
     <div className="flex flex-col h-[calc(100dvh-3.5rem)] overflow-hidden bg-surface">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex items-center gap-3 px-6 py-3 border-b border-outline-variant/20 bg-surface-container-lowest shrink-0">
+      <div className="flex flex-wrap items-center gap-3 px-4 sm:px-6 py-3 border-b border-outline-variant/20 bg-surface-container-lowest shrink-0">
         <span className="p-1.5 rounded-lg bg-primary/10 text-primary"><FiLayers size={16} /></span>
         <h1 className="font-headline text-lg font-bold text-on-surface">Process Studio</h1>
 
@@ -207,7 +208,7 @@ export default function ProcessStudio({ onLoginClick }) {
             </button>
           </div>
         ) : (
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
             {dirty && <span className="text-[11px] text-tertiary font-medium">● unsaved</span>}
             <ValidationBadge validation={validation} open={validationOpen}
               onToggle={() => setValidationOpen((o) => !o)} />
@@ -256,6 +257,8 @@ export default function ProcessStudio({ onLoginClick }) {
           <FiCheckCircle size={14} /> {toast}
         </div>
       )}
+
+      {mode === 'build' && <LargerScreenNotice />}
 
       {mode === 'browse'
         ? <BrowseView onOpen={openProcess} />

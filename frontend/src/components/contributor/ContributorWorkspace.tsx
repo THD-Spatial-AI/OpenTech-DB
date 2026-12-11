@@ -21,6 +21,7 @@ import { fetchOntologySchema, fetchMySubmissions, fetchAllCatalogueTechnologies 
 import { useAuth } from "../../context/AuthContext";
 import VisualTechBuilder from "./visual-builder/VisualTechBuilder";
 import ErrorBoundary from "../ErrorBoundary";
+import LargerScreenNotice from "../LargerScreenNotice";
 import type { SubmissionRecord } from "../../types/api";
 import UploadProfile from "../timeseries/UploadProfile";
 
@@ -237,7 +238,7 @@ export default function ContributorWorkspace() {
         {/* Shared tab strip */}
         <div
           role="tablist"
-          className="flex-shrink-0 flex items-center gap-1 px-6
+          className="flex-shrink-0 flex flex-wrap items-center gap-1 px-2 sm:px-6
                      border-b border-outline-variant/15 bg-surface-container-low/50"
         >
           {TABS.map(({ id, label, icon, count }) => (
@@ -247,7 +248,7 @@ export default function ContributorWorkspace() {
               aria-selected={activeTab === id}
               onClick={() => setActiveTab(id)}
               className={[
-                "flex items-center gap-2 px-4 py-2.5 text-sm font-bold transition-all",
+                "flex items-center gap-2 px-3 sm:px-4 py-2.5 text-sm font-bold transition-all",
                 "border-b-2 -mb-px rounded-t",
                 activeTab === id
                   ? "border-primary text-primary"
@@ -270,6 +271,8 @@ export default function ContributorWorkspace() {
             </button>
           ))}
         </div>
+
+        {activeTab === "new" && <LargerScreenNotice />}
 
         {/* Tab content — fills all remaining height */}
         <div className="flex-1 min-h-0 overflow-x-auto">
@@ -303,7 +306,7 @@ export default function ContributorWorkspace() {
           {activeTab === "my" && (
             user ? (
               <div className="h-full overflow-y-auto">
-                <div className="max-w-3xl mx-auto px-8 py-8">
+                <div className="max-w-3xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
                   <MySubmissionsPanel />
                 </div>
               </div>

@@ -269,13 +269,13 @@ function ChartSkeleton() {
         <div className="h-6 bg-surface-container-high rounded w-56" />
         <div className="h-5 bg-surface-container rounded w-20" />
       </div>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {Array.from({ length: 8 }).map((_, i) => (
           <div key={i} className="h-7 bg-surface-container rounded-lg w-14" />
         ))}
       </div>
       <div className="flex-1 bg-surface-container rounded-2xl" />
-      <div className="grid grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {Array.from({ length: 8 }).map((_, i) => (
           <div key={i} className="h-16 bg-surface-container-high rounded-xl" />
         ))}
@@ -317,7 +317,7 @@ function ToolBtn({
       title={title}
       onClick={onClick}
       className={[
-        "px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all select-none whitespace-nowrap",
+        "px-2.5 py-2.5 sm:py-1 rounded-lg text-[11px] font-bold transition-all select-none whitespace-nowrap",
         active
           ? "bg-primary text-on-primary shadow-sm"
           : "bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface",
@@ -483,7 +483,7 @@ function ProfileViewerContent({
       {/* ── HEADER ─────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-4 px-5 pt-4 pb-3 flex-wrap flex-shrink-0">
         <div className="min-w-0">
-          <h2 className="font-headline text-lg font-bold text-on-surface leading-tight truncate max-w-[520px]">
+          <h2 className="font-headline text-lg font-bold text-on-surface leading-tight break-words sm:truncate sm:max-w-[520px]">
             {profile.name}
           </h2>
           <div className="flex items-center gap-2 mt-1 flex-wrap">
@@ -509,7 +509,7 @@ function ProfileViewerContent({
         <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
           <button
             onClick={handleDownload}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl
+            className="flex items-center gap-1.5 px-3 py-2.5 sm:py-1.5 rounded-xl
                        bg-primary/8 hover:bg-primary/15 text-primary
                        text-xs font-bold border border-primary/20 hover:border-primary/35
                        transition-all active:scale-95"
@@ -521,7 +521,7 @@ function ProfileViewerContent({
           {onDelete && !confirmDelete && (
             <button
               onClick={() => setConfirmDelete(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl
+              className="flex items-center gap-1.5 px-3 py-2.5 sm:py-1.5 rounded-xl
                          bg-red-50 hover:bg-red-100 text-red-600
                          text-xs font-bold border border-red-200 hover:border-red-300
                          transition-all active:scale-95"
@@ -538,7 +538,7 @@ function ProfileViewerContent({
               </span>
               <button
                 onClick={() => setConfirmDelete(false)}
-                className="text-xs px-2.5 py-1.5 rounded-lg border border-outline-variant/30
+                className="text-xs px-2.5 py-2.5 sm:py-1.5 rounded-lg border border-outline-variant/30
                            hover:bg-surface-container transition-all"
               >
                 Cancel
@@ -546,7 +546,7 @@ function ProfileViewerContent({
               <button
                 onClick={handleDelete}
                 disabled={deleting}
-                className="flex items-center gap-1 text-xs font-bold px-3 py-1.5
+                className="flex items-center gap-1 text-xs font-bold px-3 py-2.5 sm:py-1.5
                            rounded-lg bg-red-600 hover:bg-red-700 text-white
                            border border-red-700 transition-all disabled:opacity-60"
               >

@@ -144,11 +144,11 @@ export default function MapPickerModal({
   return (
     // Backdrop
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm p-0 md:p-4"
       onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}
     >
-      <div className="bg-white rounded-2xl shadow-2xl flex flex-col w-full max-w-4xl overflow-hidden"
-           style={{ height: "min(85vh, 680px)" }}>
+      <div className="bg-white md:rounded-2xl shadow-2xl flex flex-col w-full max-w-4xl overflow-hidden
+                      h-dvh md:h-[min(85vh,680px)]">
 
         {/* ── Header ── */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 shrink-0">
@@ -170,7 +170,7 @@ export default function MapPickerModal({
         <div ref={mapDivRef} className="flex-1 w-full" />
 
         {/* ── Footer ── */}
-        <div className="px-5 py-3.5 border-t border-slate-200 shrink-0 flex items-center gap-4">
+        <div className="px-5 py-3.5 border-t border-slate-200 shrink-0 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
           {/* Picked info */}
           <div className="flex-1 min-w-0">
             {picked ? (
@@ -194,7 +194,7 @@ export default function MapPickerModal({
           </div>
 
           {/* Actions */}
-          <div className="flex gap-2 shrink-0">
+          <div className="flex gap-2 shrink-0 justify-end">
             <button
               type="button"
               onClick={onClose}

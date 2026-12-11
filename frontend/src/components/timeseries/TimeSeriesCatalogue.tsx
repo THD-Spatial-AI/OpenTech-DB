@@ -110,8 +110,8 @@ function ProfileBrowserDropdown({
       <button
         onClick={() => setOpen((v) => !v)}
         className={[
-          "flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all",
-          "min-w-[180px] max-w-[260px] justify-between",
+          "flex items-center gap-2 px-3 py-2.5 sm:py-1.5 rounded-xl border text-xs font-medium transition-all",
+          "min-w-[140px] sm:min-w-[180px] max-w-[260px] justify-between",
           open
             ? "bg-surface-container border-outline-variant/50 text-on-surface"
             : "bg-surface-container-lowest border-outline-variant/30 text-on-surface hover:bg-surface-container hover:border-outline-variant/50",
@@ -134,9 +134,9 @@ function ProfileBrowserDropdown({
         </span>
       </button>
 
-      {/* Two-panel flyout */}
+      {/* Two-panel flyout — stacked on phones so it stays on screen */}
       {open && (
-        <div className="absolute top-full right-0 mt-1.5 z-50 flex items-start gap-1">
+        <div className="absolute top-full right-0 mt-1.5 z-50 flex flex-col sm:flex-row items-end sm:items-start gap-1">
 
           {/* Level 1 — categories */}
           <div className="w-52 bg-surface-container-lowest border border-outline-variant/25 rounded-2xl shadow-xl overflow-hidden">
@@ -179,7 +179,7 @@ function ProfileBrowserDropdown({
             const items = groups.get(openCategory)!;
             const meta  = tm(openCategory);
             return (
-              <div className="w-64 bg-surface-container-lowest border border-outline-variant/25 rounded-2xl shadow-xl max-h-[360px] overflow-y-auto">
+              <div className="w-64 bg-surface-container-lowest border border-outline-variant/25 rounded-2xl shadow-xl max-h-[45dvh] sm:max-h-[360px] overflow-y-auto">
                 {items.map((p) => {
                   const isSelected = p.profile_id === selectedProfileId;
                   return (

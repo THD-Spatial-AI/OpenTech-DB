@@ -865,20 +865,20 @@ export default function UploadProfile({ onUploadSuccess }: UploadProfileProps) {
 
   // ── Two-column full-screen form ──────────────────────────────────
   return (
-    <form action={formAction} noValidate className="flex h-full min-h-0">
+    <form action={formAction} noValidate className="flex flex-col lg:flex-row h-full min-h-0 overflow-y-auto lg:overflow-hidden">
 
-      {/* ─── LEFT PANEL: scrollable metadata form ────────────────────── */}
-      <div className="w-[560px] flex-shrink-0 flex flex-col min-h-0 border-r border-outline-variant/15">
+      {/* ─── LEFT PANEL: scrollable metadata form (below the file panel on small screens) ── */}
+      <div className="w-full lg:w-[560px] flex-shrink-0 flex flex-col lg:min-h-0 order-last lg:order-none border-t lg:border-t-0 lg:border-r border-outline-variant/15">
 
         {/* Left header */}
-        <div className="flex-shrink-0 flex items-center gap-2.5 px-6 py-3.5
+        <div className="flex-shrink-0 flex items-center gap-2.5 px-4 sm:px-6 py-3.5
                         border-b border-outline-variant/15 bg-surface-container-low/50">
           <span className="material-symbols-outlined text-[17px] text-primary">label</span>
           <span className="text-sm font-bold text-on-surface">Profile Metadata</span>
         </div>
 
         {/* Scrollable form fields */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+        <div className="lg:flex-1 lg:overflow-y-auto px-4 sm:px-6 py-5 space-y-5">
 
           {/* Inline error banner */}
           {formState.status === "error" && (
@@ -967,10 +967,10 @@ export default function UploadProfile({ onUploadSuccess }: UploadProfileProps) {
             <div className="border-t border-outline-variant/15" />
 
             {/* ── 2-col grid for smaller fields ────────────────── */}
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
               {/* Carrier — full width */}
-              <div className="col-span-2">
+              <div className="sm:col-span-2">
                 <LF id="up-carrier" label="Energy Carrier" required error={errors.carrier}
                   hint="OEO-aligned carrier type">
                   <select id="up-carrier" value={fields.carrier} onChange={set("carrier")}
@@ -1091,7 +1091,7 @@ export default function UploadProfile({ onUploadSuccess }: UploadProfileProps) {
         </div>
 
         {/* Sticky submit bar */}
-        <div className="flex-shrink-0 flex items-center justify-between px-6 py-4
+        <div className="flex-shrink-0 flex items-center justify-between px-4 sm:px-6 py-4
                         border-t border-outline-variant/15 bg-surface-container-low/40">
           <p className="text-xs text-on-surface-variant/50">
             <span className="text-primary font-bold">*</span> required
@@ -1101,10 +1101,10 @@ export default function UploadProfile({ onUploadSuccess }: UploadProfileProps) {
       </div>
 
       {/* ─── RIGHT PANEL: file upload ──────────────────────────────────── */}
-      <div className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden">
+      <div className="lg:flex-1 flex flex-col lg:min-h-0 min-w-0 lg:overflow-hidden">
 
         {/* Right header — format toggle lives here */}
-        <div className="flex-shrink-0 flex items-center gap-2.5 px-6 py-3.5
+        <div className="flex-shrink-0 flex items-center gap-2.5 px-4 sm:px-6 py-3.5
                         border-b border-outline-variant/15 bg-surface-container-low/50">
           <span className="material-symbols-outlined text-[17px] text-primary">upload_file</span>
           <span className="text-sm font-bold text-on-surface">Data File</span>
@@ -1127,7 +1127,7 @@ export default function UploadProfile({ onUploadSuccess }: UploadProfileProps) {
         </div>
 
         {/* Right body */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden px-6 py-5 space-y-5">
+        <div className="lg:flex-1 lg:overflow-y-auto overflow-x-hidden px-4 sm:px-6 py-5 space-y-5">
 
           {/* Format hint */}
           <div className="bg-surface-container rounded-xl border border-outline-variant/15 px-4 py-3">
